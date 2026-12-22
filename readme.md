@@ -33,3 +33,10 @@ But
 1. Workflow
 2. Step
 3. Job 
+
+-- Passing variables
+
+1. Infra-job Output 
+
+    -- the actions provides some special type of env variables that store the github_actions store the path of the temparory file that will provided by the actions to every step.
+    -- >> just have to append the content of the echo to the file 
