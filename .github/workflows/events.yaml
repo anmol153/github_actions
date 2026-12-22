@@ -8,7 +8,6 @@ on:
   pull_request:
     types:
       - reopened
-      - synchronized
       - opened
     
     paths:
@@ -17,6 +16,6 @@ on:
 
 jobs:
   say-hello-inline-python:
-  runs-on: ubuntu-24.04
-  steps:
-    - run: echo "Hello"
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Hello"
