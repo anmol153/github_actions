@@ -1,0 +1,22 @@
+name: Events
+
+on:
+  push:
+    branches:
+      "events/*"
+  
+  pull_request:
+    types:
+      - reopened
+      - synchronized
+      - opened
+    
+    paths:
+      - "Include/in.md"
+      - "!Include/ex.md"
+
+jobs:
+  say-hello-inline-python:
+  runs-on: ubuntu-24.04
+  steps:
+    - run: echo "Hello"
