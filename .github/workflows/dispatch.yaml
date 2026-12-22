@@ -1,15 +1,15 @@
 name: dispatch 
 
 on: 
-  workflows_dispatch:
+  workflow_dispatch:
 
 jobs:
   say-hello-world:
-  runs-on: ubuntu-24.04
-  steps:
-    -run: echo "Hello-World"
+    runs-on: ubuntu-24.04
+    steps:
+      -run: echo "Hello-World"
   
-  ay-hello-inline-python:
+  say-hello-inline-python:
     runs-on: ubuntu-24.04
     steps:
       - run: print("Hello from an inline python script in a GitHub Action Workflow!")
