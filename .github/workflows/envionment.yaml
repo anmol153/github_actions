@@ -1,0 +1,17 @@
+name: Environment 
+
+on:  
+  workflow_dispatch:
+
+env:
+  WORKFLOW_ENV: "ANMOL"
+
+jobs:
+  runs-on: ubuntu-24.04
+  env: 
+    JOBS_ENV: "Dhiman"
+  steps:
+    env:
+      STEP_ENV: "HOOOO"
+    - run: echo "Hello $WORFLOW_ENV"
+    - run: echo "Hello $JOBS_ENV"
