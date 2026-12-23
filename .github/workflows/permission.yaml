@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-22.04
     permissions: 
       pull-requests: read
+    env: 
+      GH_TOKEN : ${{ github.token}}
     steps:
       - uses: actions/checkout@v4
       - name: Install GitHub
@@ -17,8 +19,6 @@ jobs:
       - name: Check pull-requests
         run: gh pr list --limit 5
 
-        env: 
-          GH_TOKEN : ${{ github.token}}
        
       - name: Attempt to add 
         run : gh pr edit 1 --add-label "documantation"
@@ -31,14 +31,14 @@ jobs:
     runs-on: ubuntu-22.04
     permissions: 
       pull-requests: write
+    env: 
+      GH_TOKEN : ${{ github.token}}
     steps:
       - uses: actions/checkout@v4
       - name: Install GitHub
         run: |
           sudo apt-get update  && sudo apt-get install -y gh
-        env: 
-          GH_TOKEN : ${{ github.token}}
-       
+      
       - name: Attempt to add 
         run : gh pr edit 1 --add-label "documantation"
       
