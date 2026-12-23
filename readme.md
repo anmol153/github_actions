@@ -36,7 +36,31 @@ But
 
 -- Passing variables
 
-1. Infra-job Output 
+1. Intra-job Output 
 
     -- the actions provides some special type of env variables that store the github_actions store the path of the temparory file that will provided by the actions to every step.
     -- >> just have to append the content of the echo to the file 
+
+2. Intra_job env
+    -- in this we can give the variable to the $GITHUB_ENV and it makes that varialbe as an env
+
+3. Inter-job env 
+    -- comm b/w two different jobs
+
+-- Secret and variables
+
+1. create a workflow and then put the sec and var in the settings sec and var 
+
+-- Runner Types
+
+1. Github Hosted runner 
+2. 3rd party  Hosted runner 
+3. Self Hosted 
+
+-- Persistant Storage 
+
+1. artificats gives us the data that will be lived even after the job is done .
+
+-- Cache
+
+1. data is stored in azure remote object storage and capped at 10gb after this steal 
