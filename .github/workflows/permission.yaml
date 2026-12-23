@@ -9,7 +9,7 @@ jobs:
     permissions: 
       pull-requests: read
     steps:
-      - uses: actions/checkout#v4
+      - uses: actions/checkout@v4
       - name: Install GitHub
         run: |
           sudo apt-get update && -qq && apt-get install -y gh
@@ -32,7 +32,7 @@ jobs:
     permissions: 
       pull-requests: write
     steps:
-      - uses: actions/checkout#v4
+      - uses: actions/checkout@v4
       - name: Install GitHub
         run: |
           sudo apt-get update && -qq && apt-get install -y gh
