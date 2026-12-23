@@ -1,0 +1,47 @@
+name : Permission
+
+on :
+  workflow_dispatch:
+
+jobs:
+  read-only-pr:
+    runs-on: ubuntu-22.04
+    permissions: 
+      pull-requests: read
+    steps:
+      - uses: actions/checkout#v4
+      - name: Install GitHub
+        run: |
+          sudo apt-get update && -qq && apt-get install -y gh
+
+      - name: Check pull-requests
+        run: gh pr list --limit 5
+
+        env: 
+          GH_TOKEN : ${{ github.token}}
+       
+      - name: Attempt to add 
+        run : gh pr edit 1 --add-label "documantation"
+      
+      - name: Confirm Failure
+        if: failure()
+        run: echo "Failure is due to token is read_only"
+  
+  read-write-pr:
+    runs-on: ubuntu-22.04
+    permissions: 
+      pull-requests: write
+    steps:
+      - uses: actions/checkout#v4
+      - name: Install GitHub
+        run: |
+          sudo apt-get update && -qq && apt-get install -y gh
+        env: 
+          GH_TOKEN : ${{ github.token}}
+       
+      - name: Attempt to add 
+        run : gh pr edit 1 --add-label "documantation"
+      
+      - name: Confirm Failure
+        if: failure()
+        run: echo "Failure is due to token is read_only"

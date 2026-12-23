@@ -64,3 +64,9 @@ But
 -- Cache
 
 1. data is stored in azure remote object storage and capped at 10gb after this steal 
+
+
+
+-- GH  Token permission
+
+1. we have different permissions for the gh pr like read and write 
